@@ -1,0 +1,11 @@
+version: "3.4"
+services: #指定服务名称
+  vue_test: #vue前端服务 
+    container_name: vue_test
+    image: nginx #nginx镜像
+    ports: #避免出现端口映射错误，建议采用字符串格式
+      - "8083:80"
+    volumes: 
+      #挂载dist静态资源到容器中
+      - /home/luyanjie/qnxrh5:/usr/share/nginx/html/
+    restart: always
